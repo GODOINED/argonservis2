@@ -1,0 +1,451 @@
+/* === Базовые стили === */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.7;
+    color: #e0e0e0;
+    background-color: #16263e;
+    overflow-x: hidden;
+    transition: opacity 0.5s ease;
+}
+body.loaded { opacity: 1; }
+body:not(.loaded) { opacity: 0; }
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+section { padding: 90px 0; position: relative; }
+
+/* Заголовки секций с reveal-эффектом */
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 2.5em;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 1px;
+    position: relative;
+    padding-bottom: 20px;
+    overflow: hidden;
+}
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: #f39c12;
+    border-radius: 3px;
+}
+.reveal-text {
+    position: relative;
+    display: inline-block;
+    background: linear-gradient(to right, #f39c12 0%, #f39c12 0%) no-repeat;
+    background-size: 0% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: background-size 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.reveal-text.revealed {
+    background-size: 100% 100%;
+}
+
+/* Анимации появления */
+.fade-in-up, .fade-in-left, .fade-in-right {
+    opacity: 0;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.fade-in-up { transform: translateY(40px); }
+.fade-in-left { transform: translateX(-50px); }
+.fade-in-right { transform: translateX(50px); }
+.fade-in-up.visible, .fade-in-left.visible, .fade-in-right.visible {
+    opacity: 1;
+    transform: translate(0);
+}
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+.delay-5 { transition-delay: 0.5s; }
+.delay-6 { transition-delay: 0.6s; }
+
+/* Прелоадер */
+#preloader {
+    position: fixed;
+    inset: 0;
+    background: #16263e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    transition: opacity 0.4s, visibility 0.4s;
+}
+.loaded #preloader { opacity: 0; visibility: hidden; }
+.loader-logo {
+    font-size: 2em;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #f39c12;
+    margin-bottom: 20px;
+    animation: pulse 1.5s infinite;
+}
+.loader-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255,255,255,0.2);
+    border-top-color: #f39c12;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse {
+    0% { opacity: 0.6; transform: scale(0.98); }
+    50% { opacity: 1; transform: scale(1.03); }
+    100% { opacity: 0.6; transform: scale(0.98); }
+}
+
+/* Шапка */
+header {
+    background: rgba(18, 30, 50, 0.85);
+    backdrop-filter: blur(15px);
+    color: #fff;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+header .container { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 1.8em; font-weight: 700; letter-spacing: 2px; color: #f39c12; }
+.contact-header a {
+    color: #ddd; text-decoration: none; margin-left: 30px; font-size: 1.1em; font-weight: 500; transition: color 0.3s;
+}
+.contact-header a i { margin-right: 5px; color: #f39c12; }
+.contact-header a:hover { color: #f39c12; }
+
+/* Hero */
+.hero {
+    background: linear-gradient(135deg, #0a1525, #1a2f4a, #243b55, #0a1525);
+    background-size: 400% 400%;
+    animation: gradientFlow 10s ease infinite;
+    color: #fff;
+    text-align: center;
+    padding: 150px 0 130px;
+    position: relative;
+    z-index: 1;
+    border-bottom: 4px solid #f39c12;
+    overflow: hidden;
+}
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.hero h1 {
+    font-size: 3.5em;
+    margin-bottom: 25px;
+    font-weight: 700;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+    max-width: 900px;
+    margin-left: auto; margin-right: auto;
+    position: relative; z-index: 2;
+}
+.hero .typewriter {
+    font-size: 1.5em;
+    margin-bottom: 40px;
+    opacity: 0.9;
+    max-width: 700px;
+    margin-left: auto; margin-right: auto;
+    position: relative; z-index: 2;
+    min-height: 1.5em;
+}
+.btn {
+    display: inline-block;
+    padding: 16px 45px;
+    background: #f39c12;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.2em;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(243, 156, 18, 0.4);
+    border: 2px solid transparent;
+    position: relative;
+    z-index: 2;
+}
+.btn i { margin-right: 8px; }
+.btn:hover {
+    background: transparent;
+    color: #f39c12;
+    border: 2px solid #f39c12;
+    box-shadow: 0 12px 30px rgba(243, 156, 18, 0.6);
+    transform: translateY(-3px);
+}
+.pulse { animation: pulseBtn 2s infinite; }
+@keyframes pulseBtn {
+    0% { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(243, 156, 18, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0); }
+}
+
+/* Частицы и парящие иконки */
+.particles span {
+    position: absolute;
+    display: block;
+    width: 4px; height: 4px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+    bottom: -50px;
+    animation: rise 8s linear infinite;
+}
+.particles span:nth-child(1){ left: 10%; width: 3px; height: 3px; animation-duration: 12s; }
+.particles span:nth-child(2){ left: 25%; width: 5px; height: 5px; animation-duration: 8s; animation-delay: 2s; }
+.particles span:nth-child(3){ left: 40%; width: 2px; height: 2px; animation-duration: 15s; animation-delay: 1s; }
+.particles span:nth-child(4){ left: 55%; width: 6px; height: 6px; animation-duration: 10s; animation-delay: 4s; }
+.particles span:nth-child(5){ left: 70%; width: 3px; height: 3px; animation-duration: 9s; animation-delay: 3s; }
+.particles span:nth-child(6){ left: 85%; width: 4px; height: 4px; animation-duration: 7s; animation-delay: 5s; }
+.particles span:nth-child(7){ left: 15%; width: 5px; height: 5px; animation-duration: 14s; }
+.particles span:nth-child(8){ left: 50%; width: 2px; height: 2px; animation-duration: 11s; animation-delay: 6s; }
+.particles span:nth-child(9){ left: 80%; width: 4px; height: 4px; animation-duration: 13s; animation-delay: 2.5s; }
+.particles span:nth-child(10){ left: 90%; width: 3px; height: 3px; animation-duration: 9s; animation-delay: 1.5s; }
+@keyframes rise {
+    0% { transform: translateY(0); opacity: 0.6; }
+    50% { opacity: 0.3; }
+    100% { transform: translateY(-900px); opacity: 0; }
+}
+.floating-tools {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0; left: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+.floating-tools i {
+    position: absolute;
+    color: rgba(243,156,18,0.2);
+    font-size: 40px;
+    animation: floatTool 8s infinite ease-in-out;
+}
+.floating-tools i:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; font-size: 35px; }
+.floating-tools i:nth-child(2) { right: 15%; top: 60%; animation-delay: 2s; font-size: 50px; }
+.floating-tools i:nth-child(3) { left: 60%; bottom: 20%; animation-delay: 4s; font-size: 30px; }
+@keyframes floatTool {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.2; }
+    50% { transform: translateY(-30px) rotate(15deg); opacity: 0.4; }
+    100% { transform: translateY(0) rotate(0deg); opacity: 0.2; }
+}
+
+/* Карточки */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 35px;
+    margin-top: 30px;
+}
+.card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(10px);
+    padding: 45px 30px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    transition: all 0.4s ease;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-top: 4px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+.card i {
+    font-size: 2.5em;
+    color: #f39c12;
+    margin-bottom: 20px;
+    transition: transform 0.3s;
+}
+.card:hover i { transform: scale(1.2); }
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 25px 45px rgba(0,0,0,0.5);
+    border-top: 4px solid #f39c12;
+    background: rgba(255, 255, 255, 0.08);
+}
+.card h3 { color: #fff; margin-bottom: 15px; font-size: 1.5em; }
+
+/* Разлёт частиц при наведении */
+.card-hover-particles::before,
+.card-hover-particles::after {
+    content: '';
+    position: absolute;
+    width: 50px; height: 50px;
+    background: radial-gradient(circle, rgba(243,156,18,0.6) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0;
+    transition: all 0.5s ease;
+    pointer-events: none;
+}
+.card-hover-particles::before { top: -20px; left: -20px; }
+.card-hover-particles::after { bottom: -20px; right: -20px; }
+.card-hover-particles:hover::before,
+.card-hover-particles:hover::after {
+    opacity: 1;
+    transform: scale(3);
+}
+
+/* О компании */
+.about-section { background: rgba(255, 255, 255, 0.02); }
+.about-content { display: flex; align-items: center; gap: 70px; flex-wrap: wrap; }
+.about-text { flex: 1 1 400px; }
+.about-text p { font-size: 1.15em; margin-bottom: 1.2em; line-height: 1.8; }
+.about-image { flex: 1 1 400px; text-align: center; }
+.about-image img {
+    max-width: 100%; height: auto; border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5); transition: transform 0.3s;
+    border: 2px solid rgba(243, 156, 18, 0.3);
+}
+.about-image img:hover { transform: scale(1.04); }
+
+/* Параллакс-секции */
+.parallax-section {
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    transition: background-position 0.1s linear;
+}
+
+/* Статистика */
+.stats-section {
+    background: linear-gradient(135deg, rgba(243,156,18,0.08) 0%, rgba(243,156,18,0.02) 100%);
+    padding: 70px 0;
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+.stat-item { padding: 20px; }
+.stat-number { font-size: 4em; font-weight: 700; color: #f39c12; line-height: 1; }
+.stat-plus { font-size: 2em; font-weight: 700; color: #f39c12; vertical-align: super; }
+.stat-item p { font-size: 1.1em; color: #ccc; margin-top: 10px; }
+
+/* Портфолио */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 30px;
+}
+.portfolio-item {
+    background: #1e3148;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    transition: all 0.4s ease;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+.portfolio-item:hover { transform: translateY(-10px); box-shadow: 0 25px 50px rgba(0,0,0,0.6); }
+.portfolio-item img { width: 100%; height: 250px; object-fit: cover; display: block; transition: transform 0.4s; }
+.portfolio-item:hover img { transform: scale(1.06); }
+.portfolio-item p {
+    padding: 20px; font-weight: 600; color: #fff; margin: 0; font-size: 1.1em;
+    background: rgba(0,0,0,0.25);
+}
+
+/* Контакты */
+.contact-details {
+    display: flex; justify-content: space-around; flex-wrap: wrap; margin-bottom: 50px;
+    background: rgba(255,255,255,0.03); padding: 40px 20px; border-radius: 16px;
+    backdrop-filter: blur(10px);
+}
+.contact-details h3 { color: #f39c12; margin-bottom: 10px; }
+.contact-details a { color: #fff; text-decoration: none; font-size: 1.2em; transition: color 0.3s; }
+.contact-details a:hover { color: #f39c12; }
+.contact-form {
+    max-width: 700px; margin: 0 auto; background: #ffffff; padding: 45px;
+    border-radius: 20px; box-shadow: 0 25px 50px rgba(0,0,0,0.5); color: #333;
+}
+.contact-form h3 { color: #16263e; margin-top: 0; text-align: center; font-size: 1.8em; }
+.contact-form input, .contact-form textarea {
+    width: 100%; padding: 15px; margin-bottom: 20px; border: 2px solid #e0e0e0;
+    border-radius: 10px; font-family: inherit; font-size: 1em; box-sizing: border-box;
+    transition: all 0.3s; background: #f9f9f9;
+}
+.contact-form input:focus, .contact-form textarea:focus {
+    border-color: #f39c12; box-shadow: 0 0 0 4px rgba(243, 156, 18, 0.15);
+    outline: none; background: #fff;
+}
+.contact-form button {
+    width: 100%; padding: 16px; background: #f39c12; color: #fff; border: none;
+    border-radius: 50px; font-size: 1.2em; font-weight: bold; cursor: pointer;
+    transition: all 0.3s ease; letter-spacing: 1px; box-shadow: 0 8px 20px rgba(243, 156, 18, 0.3);
+}
+.contact-form button:hover { background: #e67e22; transform: translateY(-3px); box-shadow: 0 15px 30px rgba(243,156,18,0.5); }
+
+/* Яндекс.Карта */
+#map-section {
+    padding-top: 0;
+    padding-bottom: 70px;
+    background: transparent;
+}
+.map-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(243, 156, 18, 0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.map-container:hover {
+    transform: scale(1.01);
+    box-shadow: 0 30px 50px rgba(0,0,0,0.7);
+}
+
+/* Плавающие виджеты */
+.floating-call-widget, .floating-chat-widget {
+    position: fixed; right: 25px; z-index: 9999; width: 65px; height: 65px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4); transition: transform 0.3s;
+    background: #f39c12; color: #fff; font-size: 28px; text-decoration: none;
+}
+.floating-call-widget { bottom: 100px; animation: floatWiggle 3s infinite; }
+.floating-chat-widget { bottom: 25px; animation: floatWiggle 3s infinite 0.5s; }
+.floating-call-widget:hover, .floating-chat-widget:hover { transform: scale(1.1); background: #e67e22; }
+.pulse-widget { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0.7); animation: floatPulse 2s infinite; }
+@keyframes floatPulse {
+    0% { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0.7); }
+    70% { box-shadow: 0 0 0 20px rgba(243, 156, 18, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0); }
+}
+@keyframes floatWiggle {
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(-6px); }
+}
+.chat-badge {
+    position: absolute; top: -5px; right: -5px; background: #e74c3c; color: #fff;
+    border-radius: 50%; width: 24px; height: 24px; font-size: 14px; font-weight: bold;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+footer {
+    background: #0d1b2a; color: #aaa; text-align: center; padding: 30px 0;
+    margin-top: 40px; border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.3em; }
+    .hero { padding: 80px 0; }
+    .section-title { font-size: 2em; }
+    .about-content { flex-direction: column; }
+    .contact-header a { margin-left: 15px; font-size: 0.9em; }
+    .floating-call-widget, .floating-chat-widget { width: 55px; height: 55px; font-size: 24px; }
+    .floating-call-widget { bottom: 80px; }
+    .parallax-section { background-attachment: scroll; }
+}
